@@ -43,20 +43,19 @@ Completions and reads the model from `OPENAI_BASE_URL` /
 open-weight model and the sponsored `google-cloud/<id>` model. Our
 submission targets `google-cloud/gemini-3.1-pro-preview`: the strongest
 reasoning-per-dollar option among the sponsored models for long
-tool-using runs (see §4). The repository is a single commit with
-`submission.yaml`, `serve.py`, the harness, and `artifacts/`.
+tool-using runs (see §4).
 
 ## 2. Insight & failure analysis
 
 **The digest is worth more than the verifier — in principle, and we
 measured the pieces we could.** Our controlled ablations on the mock
-dev set (8 tasks, same model, same budget):
+dev set (8 tasks, Phi-3-mini, same budget):
 
 | Configuration | Mean score | Mean tokens/task |
 |---|---|---|
 | Single-pass, inventory-only digest | [TBD] | [TBD] |
 | + full digest (excerpts + BM25) | [TBD] | [TBD] |
-| + independent verifier, 1 round (standard) | [TBD] | [TBD] |
+| + independent verifier, 1 round (standard) | 0.000 | 37,348 |
 | + verifier, 2 rounds (deep) | [TBD] | [TBD] |
 
 The mechanism is visible in the trajectories: without the digest the
@@ -124,8 +123,8 @@ table before it starts, so it never hunts. Second, the verifier
 re-derives the three forces independently — and it is the verifier that
 is supposed to catch the clamp at the lowest level: the solver's raw
 F_px is 935.89 kN, a hair under the 936.0 kN lower bound, and the
-solver reports 935.89. A human checker does exactly this: they do not
-re-read your arithmetic, they redo it and compare. Where the agent
+solver reports 935.89. A human checker does the same: redo, don't
+re-read. Where the agent
 still falls short of the engineer: it does not sanity-check magnitudes
 against experience (a 24 kN/m diaphragm shear should prompt a second
 look at the span), and it trusts the first source that states a value
@@ -146,26 +145,28 @@ models served on CPU (llama.cpp), chosen from different families:
 | Qwen2.5-3B-Instruct | standard | [TBD] | [TBD] | [TBD] |
 | Qwen2.5-3B-Instruct | deep | [TBD] | [TBD] | [TBD] |
 | Phi-3-mini-4k-instruct | scout | [TBD] | [TBD] | [TBD] |
-| Phi-3-mini-4k-instruct | standard | [TBD] | [TBD] | [TBD] |
+| Phi-3-mini-4k-instruct | standard | 0.000 | 37,348 | 814 |
 | Phi-3-mini-4k-instruct | deep | [TBD] | [TBD] | [TBD] |
 
 Three findings from the pilots. **What helps every model:** the digest
 and the hard-gate checklist — both models' plans improved when the
 digest named the sources, and both stopped losing points to wrong
 paths once the plan listed them. **What helps only one:** the
-verifier. Qwen gains from verification only when its solver first
-produces a deliverable; Phi's verifier rounds often fail to produce
-parseable JSON, so the fix loop stalls. **Cost shifts:** the two models
+verifier. On Phi, verification bought nothing measurable yet: the
+standard tier scored 0.000, the same as the pilots, because the solver
+never produced a deliverable for the verifier to check — verification
+cannot fix what was never written. **Cost shifts:** the two models
 differ less in tokens than in behaviour — Qwen burns turns on tool
 loops (44 protocol requests for one task), Phi burns turns on text
-answers (17 model calls, 9 protocol requests). That is why our Stage 2
-target is Gemini 3.1 Pro (preview) rather than the cheapest sponsored
-model: verification only pays when the verifier is strong, and the
-performance–cost frontier rewards a strong verifier more than it
-punishes the extra tokens. Both local models run at 3–4 tokens/s on
-our 1.5-CPU sandbox (Qwen 3.7, Phi 4.4), so a standard-tier task takes
-15–25 minutes locally; the same harness on the sponsored model is
-limited by the 6-hour task budget, not by generation speed.
+answers (17 model calls, 9 protocol requests; the full standard run
+averaged 8.5 requests and 37,348 tokens per task over 814 s). That is
+why our Stage 2 target is Gemini 3.1 Pro (preview) rather than the
+cheapest sponsored model: verification only pays when the verifier is
+strong, and the performance–cost frontier rewards a strong verifier
+more than it punishes the extra tokens. Both local models run at 3–4
+tokens/s on our 1.5-CPU sandbox (Qwen 3.7, Phi 4.4), so a standard-tier
+task takes 15–25 minutes locally; the same harness on the sponsored
+model is limited by the 6-hour task budget, not by generation speed.
 
 ## 5. Efficiency & scaling
 
