@@ -26,6 +26,12 @@ class Tier:
     max_fix_turns: int = 6
     max_tokens_per_call: int = int(
         os.environ.get("HARNESS_MAX_TOKENS", "1024"))
+    # The planner writes a full structured plan (deliverables, gates, key
+    # numbers, steps, risks) and must not be truncated: a 256-token cap cut
+    # the cooling-water plan off mid-sentence. Solver/verifier turns only
+    # need one tool call or a short verdict, so they use the smaller cap.
+    max_planner_tokens: int = int(
+        os.environ.get("HARNESS_PLANNER_TOKENS", "1024"))
 
 
 TIERS = {

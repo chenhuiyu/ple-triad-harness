@@ -4,4 +4,4 @@
 
 """TRIAD: a multi-agent harness for Physical-Engineering's Last Exam."""
 
-__version__ = "0.2.3"
+__version__ = "0.2.4"

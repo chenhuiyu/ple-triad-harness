@@ -317,7 +317,7 @@ class Runner:
              f"PROJECT DIGEST:\n{digest_short}"},
         ]
         reply = await llm.chat(messages, tools=None,
-                               max_tokens=self.tier.max_tokens_per_call)
+                               max_tokens=self.tier.max_planner_tokens)
         self._track_call(reply.usage, "plan")
         self.plan_text = reply.content or ""
         self.expected_units = self._parse_expected_units(self.plan_text)
