@@ -73,11 +73,18 @@ WebSocket connection per task, and drives it to `done` (or `error`).
 ## Results (mock dev set, 8 tasks)
 
 See [WRITEUP.md](WRITEUP.md) for the full numbers, the score-vs-cost plot
-and the failure breakdown. Headline: the full TRIAD pipeline (standard
-tier) beats the single-pass baseline, and the verifier + deterministic unit
-check is what converts near-misses (wrong path, wrong unit, unclamped
-value) into passes. All numbers are measured on the local mock dev set —
-the gated 29-task public dev set needs a Hugging Face token (see
+and the failure breakdown. What is measured so far: the harness mechanics
+work end to end — the stub-model run scores 1.000 on the wind task (13
+protocol requests, 6.5 s). On real 3B-class local models the wind task
+scores 0.000 in every pilot so far, in two distinct ways: Qwen2.5-3B
+loops on broken calc code, Phi-3-mini answers in text and never writes
+the deliverable. Those failures drove three harness fixes (repeat-call
+detection, a deliverable-named nudge, no early return on text-only
+replies) that measurably changed behaviour. The full ablation matrix
+(scout / standard / deep × Qwen2.5-3B / Phi-3-mini, plus an
+inventory-digest ablation) is running; its numbers fill the Writeup's
+tables. All numbers are measured on the local mock dev set — the gated
+29-task public dev set needs a Hugging Face token (see
 [STATUS.md](../STATUS.md)); the harness runs it unchanged once access
 exists.
 
@@ -91,14 +98,16 @@ MIT. See [LICENSE](LICENSE).
 - **Compute with code.** Every number in a deliverable must come out of a
   `calc` run (Python executed in the task container). The calc scripts are
   saved under `_harness/` so the verifier can re-run them.
-- **The digest is the highest-leverage step.** Translating the project
-  folder into a structured summary + BM25 index before any model call is
-  worth more than any prompt tweak: the model stops hunting files and
-  starts solving.
+- **The digest is designed to be the highest-leverage step.** Translating
+  the project folder into a structured summary + BM25 index before any
+  model call is meant to stop the model hunting files and start it
+  solving; the inventory-digest ablation in the matrix measures exactly
+  how much it is worth.
 - **Verification is independent, not self-checking.** The verifier gets a
-  fresh context, no write access, and its own calc scripts; asking the
-  solver to check its own work does not move the score.
+  fresh context, no write access, and its own calc scripts. A solver
+  re-reading its own work re-reads its own reasoning; the verifier must
+  redo the arithmetic and compare.
 - **Hard gates dominate the reward.** PLE scores `0.4·partial + 0.6·[all
   hard gates pass]·objective`, so a correct answer at the wrong path is
   worth almost nothing. The plan names the gates; the verifier checks
-  them; the harness refuses to finish until they pass.
+  them before anything else.
