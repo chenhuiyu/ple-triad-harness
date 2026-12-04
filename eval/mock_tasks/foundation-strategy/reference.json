@@ -1,0 +1,46 @@
+{
+  "pads": [
+    {
+      "pad": "P1",
+      "q_allow_kPa": 430.4,
+      "applied_kPa": 288.0,
+      "settlement_mm": 66.7,
+      "decision": "aggregate piers"
+    },
+    {
+      "pad": "P2",
+      "q_allow_kPa": 645.7,
+      "applied_kPa": 300.0,
+      "settlement_mm": 19.5,
+      "decision": "spread footing"
+    },
+    {
+      "pad": "P3",
+      "q_allow_kPa": 200.3,
+      "applied_kPa": 384.0,
+      "settlement_mm": 160.2,
+      "decision": "aggregate piers"
+    },
+    {
+      "pad": "P4",
+      "q_allow_kPa": 710.8,
+      "applied_kPa": 277.8,
+      "settlement_mm": 8.0,
+      "decision": "spread footing"
+    },
+    {
+      "pad": "P5",
+      "q_allow_kPa": 262.2,
+      "applied_kPa": 309.9,
+      "settlement_mm": 56.8,
+      "decision": "aggregate piers"
+    },
+    {
+      "pad": "P6",
+      "q_allow_kPa": 480.0,
+      "applied_kPa": 250.0,
+      "settlement_mm": 15.7,
+      "decision": "spread footing"
+    }
+  ]
+}

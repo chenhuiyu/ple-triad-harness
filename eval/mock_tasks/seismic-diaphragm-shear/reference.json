@@ -1,0 +1,30 @@
+{
+  "rows": [
+    {
+      "level": "Roof",
+      "Fx_kN": 1174.21,
+      "Fpx_kN": 1174.21,
+      "Fpx_min_kN": 756.0,
+      "Fpx_max_kN": 1512.0,
+      "v_kN_per_m": 24.463
+    },
+    {
+      "level": "L2",
+      "Fx_kN": 969.19,
+      "Fpx_kN": 1185.71,
+      "Fpx_min_kN": 936.0,
+      "Fpx_max_kN": 1872.0,
+      "v_kN_per_m": 24.702
+    },
+    {
+      "level": "L1",
+      "Fx_kN": 484.6,
+      "Fpx_kN": 936.0,
+      "Fpx_min_kN": 936.0,
+      "Fpx_max_kN": 1872.0,
+      "v_kN_per_m": 19.5
+    }
+  ],
+  "V_kN": 2628.0,
+  "Cs": 0.18
+}

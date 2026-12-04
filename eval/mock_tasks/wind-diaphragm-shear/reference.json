@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "level": "Roof",
+      "q_kPa": 1.1,
+      "trib_height_m": 1.8,
+      "F_kN": 71.28,
+      "v_kN_per_m": 1.485,
+      "V_wall_kN": 35.64
+    },
+    {
+      "level": "L2",
+      "q_kPa": 0.95,
+      "trib_height_m": 3.6,
+      "F_kN": 123.12,
+      "v_kN_per_m": 2.565,
+      "V_wall_kN": 97.2
+    },
+    {
+      "level": "L1",
+      "q_kPa": 0.85,
+      "trib_height_m": 3.6,
+      "F_kN": 110.16,
+      "v_kN_per_m": 2.295,
+      "V_wall_kN": 152.28
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+profile,gauge,weight_kg_m2,allow_gravity_kPa,allow_uplift_kPa
+D1,22,8.2,2.1,1.35
+D2,20,9.8,2.85,1.8
+D3,18,12.4,3.6,2.3
+D4,20,11.2,2.6,1.55

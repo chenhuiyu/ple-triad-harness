@@ -1,0 +1,58 @@
+{
+  "rows": [
+    {
+      "circuit": "C1",
+      "load_kVA": 45,
+      "length_m": 38,
+      "current_A": 64.95,
+      "cable_mm2": 25,
+      "vd_pct": 0.749,
+      "pass": true
+    },
+    {
+      "circuit": "C2",
+      "load_kVA": 75,
+      "length_m": 62,
+      "current_A": 108.25,
+      "cable_mm2": 70,
+      "vd_pct": 0.812,
+      "pass": true
+    },
+    {
+      "circuit": "C3",
+      "load_kVA": 30,
+      "length_m": 25,
+      "current_A": 43.3,
+      "cable_mm2": 16,
+      "vd_pct": 0.514,
+      "pass": true
+    },
+    {
+      "circuit": "C4",
+      "load_kVA": 120,
+      "length_m": 85,
+      "current_A": 173.21,
+      "cable_mm2": 120,
+      "vd_pct": 1.149,
+      "pass": true
+    },
+    {
+      "circuit": "C5",
+      "load_kVA": 55,
+      "length_m": 48,
+      "current_A": 79.39,
+      "cable_mm2": 35,
+      "vd_pct": 0.849,
+      "pass": true
+    },
+    {
+      "circuit": "C6",
+      "load_kVA": 90,
+      "length_m": 70,
+      "current_A": 129.9,
+      "cable_mm2": 70,
+      "vd_pct": 1.108,
+      "pass": true
+    }
+  ]
+}

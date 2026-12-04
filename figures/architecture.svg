@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="Inter, system-ui, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect width="960" height="420" rx="16" fill="#0f172a"/>
+<text x="30" y="42" font-size="20" font-weight="700" fill="#f1f5f9">TRIAD — plan · solve · verify</text>
+<text x="30" y="66" font-size="13" fill="#94a3b8">One task, four phases. The verifier works from a fresh context and may not write.</text>
+<g font-size="13" font-weight="600">
+<rect x="30" y="100" width="170" height="86" rx="12" fill="#1e293b" stroke="#38bdf8"/><text x="48" y="130" fill="#38bdf8">1 · DIGEST (code)</text><text x="48" y="152" font-size="11" font-weight="400" fill="#cbd5e1">scan project folder</text><text x="48" y="168" font-size="11" font-weight="400" fill="#cbd5e1">structured summary + BM25</text>
+<rect x="230" y="100" width="170" height="86" rx="12" fill="#1e293b" stroke="#a78bfa"/><text x="248" y="130" fill="#a78bfa">2 · PLANNER</text><text x="248" y="152" font-size="11" font-weight="400" fill="#cbd5e1">deliverables + hard gates</text><text x="248" y="168" font-size="11" font-weight="400" fill="#cbd5e1">key numbers with units</text>
+<rect x="430" y="100" width="170" height="86" rx="12" fill="#1e293b" stroke="#34d399"/><text x="448" y="130" fill="#34d399">3 · SOLVER</text><text x="448" y="152" font-size="11" font-weight="400" fill="#cbd5e1">tool loop: bash · read · write</text><text x="448" y="168" font-size="11" font-weight="400" fill="#cbd5e1">calc = executed Python only</text>
+<rect x="630" y="100" width="170" height="86" rx="12" fill="#1e293b" stroke="#fbbf24"/><text x="648" y="130" fill="#fbbf24">4 · VERIFIER</text><text x="648" y="152" font-size="11" font-weight="400" fill="#cbd5e1">fresh context, no writes</text><text x="648" y="168" font-size="11" font-weight="400" fill="#cbd5e1">re-derives top-3 numbers</text>
+<rect x="830" y="100" width="100" height="86" rx="12" fill="#1e293b" stroke="#f472b6"/><text x="848" y="130" fill="#f472b6">DONE</text><text x="848" y="152" font-size="11" font-weight="400" fill="#cbd5e1">deliverables</text><text x="848" y="168" font-size="11" font-weight="400" fill="#cbd5e1">+ final msg</text>
+</g>
+<g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arr)">
+<path d="M200 143 H228"/><path d="M400 143 H428"/><path d="M600 143 H628"/><path d="M800 143 H828"/>
+</g>
+<g font-size="12">
+<rect x="30" y="220" width="440" height="150" rx="12" fill="#1e293b"/><text x="48" y="248" font-size="13" font-weight="700" fill="#f1f5f9">Deterministic checks (no model)</text><text x="48" y="272" fill="#cbd5e1">· Unit / dimension checker — kN/m is not kN, mm is not m</text><text x="48" y="294" fill="#cbd5e1">· Hard-gate check — exact paths, headers, required sections</text><text x="48" y="316" fill="#cbd5e1">· Calc scripts saved under _harness/ so the verifier re-runs them</text><text x="48" y="338" fill="#cbd5e1">· BM25 lookup over the digest — evidence by relevance, not re-reads</text>
+<rect x="490" y="220" width="440" height="150" rx="12" fill="#1e293b"/><text x="508" y="248" font-size="13" font-weight="700" fill="#f1f5f9">Budget controller</text><text x="508" y="272" fill="#cbd5e1">· Tiers: scout (no verify) · standard (1 round) · deep (2 rounds)</text><text x="508" y="294" fill="#cbd5e1">· Early stop on two consecutive verifier passes</text><text x="508" y="316" fill="#cbd5e1">· Wrap-up reserve: last 240 s are for the final message only</text><text x="508" y="338" fill="#cbd5e1">· Model-agnostic: OpenAI-compatible endpoint, any google-cloud model</text>
+</g>
+</svg>

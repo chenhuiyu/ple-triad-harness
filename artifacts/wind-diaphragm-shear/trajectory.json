@@ -1,0 +1,170 @@
+{
+  "task": "wind-diaphragm-shear",
+  "ended": "done",
+  "seconds": 1063.3,
+  "final_message": "functions.bash:functions.bash:\n\nIndependent verification: UNKNOWN (1 issues in the last round; 1 round(s) total).",
+  "log": [
+    "[triad] tier=standard model=phi-3-mini-4k-instruct",
+    "digest: 3 files, 3 chunks indexed",
+    "[triad] plan ready: 0 key numbers with units",
+    "[triad] solve: calc {\"code\": \"python code: Python32 file: \"}",
+    "[triad] solve: lookup {\"query\": \":\"}",
+    "[triad] solve: list_files {}",
+    "[triad] verify: UNKNOWN (1 issues)"
+  ],
+  "usage": [
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 1327,
+      "output_tokens": 590,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2550,
+      "output_tokens": 18,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2612,
+      "output_tokens": 39,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2724,
+      "output_tokens": 10,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2842,
+      "output_tokens": 58,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2954,
+      "output_tokens": 14,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3011,
+      "output_tokens": 174,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3121,
+      "output_tokens": 9,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3235,
+      "output_tokens": 9,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3349,
+      "output_tokens": 8,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3463,
+      "output_tokens": 6,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3592,
+      "output_tokens": 6,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3721,
+      "output_tokens": 9,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3839,
+      "output_tokens": 4,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3871,
+      "output_tokens": 10,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2705,
+      "output_tokens": 8,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2742,
+      "output_tokens": 10,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2779,
+      "output_tokens": 9,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2816,
+      "output_tokens": 8,
+      "cache_read_tokens": 0
+    }
+  ],
+  "n_requests": 10,
+  "score": 0.0,
+  "grading": {
+    "partial": 0.0,
+    "gates_ok": false,
+    "objective": 0.0,
+    "reward": 0.0,
+    "checks": [],
+    "gates": [
+      {
+        "name": "deliverable exists",
+        "pass": false
+      }
+    ]
+  },
+  "tokens": {
+    "input": 57253,
+    "output": 999,
+    "total": 58252
+  }
+}

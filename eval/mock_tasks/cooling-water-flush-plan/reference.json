@@ -1,0 +1,8 @@
+{
+  "system_volume_m3": 4.2045,
+  "system_volume_L": 4204.5,
+  "flush_flow_m3h": 63.62,
+  "flush_velocity_ms": 1.0,
+  "passivator_L": 2.1,
+  "cleaner_L": 84.09
+}

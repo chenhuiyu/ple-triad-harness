@@ -1,0 +1,34 @@
+{
+  "options": [
+    {
+      "option": "A",
+      "capex_usd": 185000,
+      "annual_energy_kwh": 155400,
+      "annual_energy_usd": 27972.0,
+      "annual_maintenance_usd": 9500,
+      "annual_total_usd": 37472.0,
+      "npv_usd": 801179.34
+    },
+    {
+      "option": "B",
+      "capex_usd": 264000,
+      "annual_energy_kwh": 109200,
+      "annual_energy_usd": 19656.0,
+      "annual_maintenance_usd": 7200,
+      "annual_total_usd": 26856.0,
+      "npv_usd": 705612.73
+    },
+    {
+      "option": "C",
+      "capex_usd": 340000,
+      "annual_energy_kwh": 88200,
+      "annual_energy_usd": 15876.0,
+      "annual_maintenance_usd": 11000,
+      "annual_total_usd": 26876.0,
+      "npv_usd": 781941.61
+    }
+  ],
+  "recommended": "B",
+  "simple_payback_years": 7.44,
+  "npv_factor": 16.4437
+}

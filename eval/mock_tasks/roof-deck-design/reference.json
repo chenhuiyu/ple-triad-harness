@@ -1,0 +1,12 @@
+{
+  "selected_profile": "D2",
+  "gauge": 20,
+  "span_m": 2.4,
+  "gravity_demand_kPa": 2.14,
+  "gravity_capacity_kPa": 2.85,
+  "gravity_dc_ratio": 0.751,
+  "uplift_demand_kPa": 0.795,
+  "uplift_capacity_kPa": 1.8,
+  "uplift_dc_ratio": 0.442,
+  "weight_kg_m2": 9.8
+}

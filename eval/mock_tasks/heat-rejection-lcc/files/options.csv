@@ -1,0 +1,4 @@
+option,capex_usd,fan_kw,pump_kw,annual_hours,maintenance_usd_per_yr
+A,185000,22,15,4200,9500
+B,264000,15,11,4200,7200
+C,340000,12,9,4200,11000
