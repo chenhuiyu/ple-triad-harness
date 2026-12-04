@@ -1,0 +1,106 @@
+{
+  "task": "seismic-diaphragm-shear",
+  "ended": "done",
+  "seconds": 703.1,
+  "final_message": "functions.bash:",
+  "log": [
+    "[triad] tier=standard model=phi-3-mini-4k-instruct",
+    "digest: 3 files, 3 chunks indexed",
+    "[triad] plan ready: 0 key numbers with units",
+    "[triad] solve: list_files {}",
+    "[triad] solve: list_files {}",
+    "[triad] harness error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 4455 tokens (4199 in the messages, 256 in the completion). Please reduce the length of the messages or completion."
+  ],
+  "usage": [
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 1362,
+      "output_tokens": 1024,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3004,
+      "output_tokens": 10,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3142,
+      "output_tokens": 9,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3299,
+      "output_tokens": 4,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3335,
+      "output_tokens": 18,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3469,
+      "output_tokens": 10,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3607,
+      "output_tokens": 10,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3762,
+      "output_tokens": 8,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3904,
+      "output_tokens": 2,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 4049,
+      "output_tokens": 9,
+      "cache_read_tokens": 0
+    }
+  ],
+  "n_requests": 8,
+  "score": 0.0,
+  "grading": {
+    "partial": 0.0,
+    "gates_ok": false,
+    "objective": 0.0,
+    "reward": 0.0,
+    "checks": [],
+    "gates": [
+      {
+        "name": "deliverable exists",
+        "pass": false
+      }
+    ]
+  },
+  "tokens": {
+    "input": 32933,
+    "output": 1104,
+    "total": 34037
+  }
+}

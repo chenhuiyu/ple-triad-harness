@@ -1,0 +1,55 @@
+{
+  "task": "fire-test-validation-memo",
+  "ended": "done",
+  "seconds": 692.5,
+  "final_message": "functions.list_files:",
+  "log": [
+    "[triad] tier=standard model=phi-3-mini-4k-instruct",
+    "digest: 4 files, 4 chunks indexed",
+    "[triad] plan ready: 0 key numbers with units",
+    "[triad] harness error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 4352 tokens (4096 in the messages, 256 in the completion). Please reduce the length of the messages or completion."
+  ],
+  "usage": [
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 1961,
+      "output_tokens": 1024,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3590,
+      "output_tokens": 10,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3853,
+      "output_tokens": 8,
+      "cache_read_tokens": 0
+    }
+  ],
+  "n_requests": 7,
+  "score": 0.0,
+  "grading": {
+    "partial": 0.0,
+    "gates_ok": false,
+    "objective": 0.0,
+    "reward": 0.0,
+    "checks": [],
+    "gates": [
+      {
+        "name": "deliverable exists",
+        "pass": false
+      }
+    ]
+  },
+  "tokens": {
+    "input": 9404,
+    "output": 1042,
+    "total": 10446
+  }
+}
