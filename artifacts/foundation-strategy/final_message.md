@@ -1,1 +1,1 @@
-functions.write_file:
+functions.bash:

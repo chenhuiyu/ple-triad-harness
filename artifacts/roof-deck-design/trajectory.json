@@ -1,120 +1,65 @@
 {
   "task": "roof-deck-design",
-  "ended": "error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 5642 tokens (4106 in the messages, 1536 in the completion). Please reduce the length of the messages or completion.",
-  "seconds": 528.9,
-  "final_message": "",
+  "ended": "done",
+  "seconds": 594.5,
+  "final_message": "functions.list_files:",
   "log": [
-    "[triad] tier=deep model=qwen2.5-3b-instruct",
-    "digest: 3 files, 3 chunks indexed",
-    "[triad] plan ready: 0 key numbers with units",
-    "[triad] solve: calc {\"code\": \"max(1.2*0.45 + 1.6*1.00, 1.2*0.45 + 1.6*0.50 + 0.5*1.00, 1.4*0.45)\"}",
-    "[triad] solve: calc {\"code\": \"1.0*1.2 - 0.9*0.45\"}",
-    "[triad] solve: read_file {\"path\": \"/app/files/deck_table.csv\"}",
-    "[triad] solve: calc {\"code\": \"max(1.2*0.45 + 1.6*1.00, 1.2*0.45 + 1.6*0.50 + 0.5*1.00, 1.4*0.45)\"}",
-    "[triad] solve: calc {\"code\": \"calc('max(1.2*0.45 + 1.6*1.00, 1.2*0.45 + 1.6*0.50 + 0.5*1.00, 1.4*0.45)')\"}",
-    "[triad] solve: calc {\"code\": \"calc('1.0*1.2 - 0.9*0.45')\"}",
-    "[triad] solve: read_file {\"path\": \"/app/files/deck_table.csv\"}",
-    "[triad] solve: calc {\"code\": \"calc('max(1.2*0.45 + 1.6*1.00, 1.2*0.45 + 1.6*0.50 + 0.5*1.00, 1.4*0.45)')\"}",
-    "[triad] solve: calc {\"code\": \"calc('1.0*1.2 - 0.9*0.45')\"}",
-    "[triad] solve: read_file {\"path\": \"/app/files/deck_table.csv\"}",
-    "[triad] solve: calc {\"code\": \"calc('max(1.2*0.45 + 1.6*1.00, 1.2*0.45 + 1.6*0.50 + 0.5*1.00, 1.4*0.45)')\"}",
-    "[triad] solve: calc {\"code\": \"calc('1.0*1.2 - 0.9*0.45')\"}",
-    "[triad] harness error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 5642 tokens (4106 in the messages, 1536 in the completion). Please reduce the length of the messages or completion."
+    "[triad] tier=scout model=phi-3-mini-4k-instruct",
+    "digest (inventory only): 3 files",
+    "[triad] plan ready: 0 key numbers with units"
   ],
   "usage": [
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 1164,
-      "output_tokens": 957,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 1374,
+      "output_tokens": 1024,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2893,
-      "output_tokens": 66,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3006,
+      "output_tokens": 10,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2984,
-      "output_tokens": 24,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3121,
+      "output_tokens": 9,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3033,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3236,
+      "output_tokens": 8,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3351,
+      "output_tokens": 8,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3466,
       "output_tokens": 13,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3070,
-      "output_tokens": 67,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3259,
-      "output_tokens": 70,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3362,
-      "output_tokens": 26,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3421,
-      "output_tokens": 13,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3555,
-      "output_tokens": 70,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3755,
-      "output_tokens": 26,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3911,
-      "output_tokens": 13,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3948,
-      "output_tokens": 70,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 4051,
-      "output_tokens": 26,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3598,
+      "output_tokens": 9,
       "cache_read_tokens": 0
     }
   ],
-  "n_requests": 27,
+  "n_requests": 6,
   "score": 0.0,
   "grading": {
     "partial": 0.0,
@@ -130,8 +75,8 @@
     ]
   },
   "tokens": {
-    "input": 42406,
-    "output": 1441,
-    "total": 43847
+    "input": 21152,
+    "output": 1081,
+    "total": 22233
   }
 }

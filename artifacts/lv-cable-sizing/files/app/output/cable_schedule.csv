@@ -1,0 +1,7 @@
+circuit,load_kVA,length_m,current_A,cable_mm2,vd_pct,pass
+C1,45,38,7.09,16,3.00,True
+C2,75,62,10.61,25,3.00,True
+C3,30,25,2.32,16,3.00,True
+C4,120,85,19.24,35,3.00,True
+C5,55,48,5.78,16,3.00,True
+C6,90,70,11.48,35,3.00,True

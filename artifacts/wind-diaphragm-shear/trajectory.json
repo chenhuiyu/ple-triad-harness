@@ -1,218 +1,82 @@
 {
   "task": "wind-diaphragm-shear",
   "ended": "done",
-  "seconds": 557.4,
-  "final_message": "functions.write_file:",
+  "seconds": 493.2,
+  "final_message": "functions.lookup:",
   "log": [
-    "[triad] tier=deep model=qwen2.5-3b-instruct",
-    "digest: 3 files, 3 chunks indexed",
-    "[triad] plan ready: 2 key numbers with units",
-    "[triad] solve: calc {\"code\": \"q = 1.10; h = 1.8; L = 36; F = q * h * L; print(F)\"}",
-    "[triad] solve: calc {\"code\": \"q = 0.95; h = 3.6; L = 36; F = q * h * L; print(F)\"}",
-    "[triad] solve: calc {\"code\": \"q = 0.85; h = 3.6; L = 36; F = q * h * L; print(F)\"}",
-    "[triad] solve: calc {\"code\": \"q = 1.10; h = 1.8; L = 36; F = q * h * L; print(F)\"}",
-    "[triad] solve: calc {\"code\": \"q = 1.10; h = 1.8; L = 36; F_Roof = q * h * L; print(F_Roof); q = 0.95; h = 3.6; F_L2 = q * h * L; print(F_L2); q = 0.85; h = 3.6; F_L1 = q * h * L; p",
-    "[triad] solve: write_file {\"path\": \"/app/output/diaphragm_shear.csv\", \"content\": \"level,q_kPa,trib_height_m,F_kN,v_kN_per_m,V_wall_kN\\nRoof,\"}",
-    "[triad] solve: write_file {\"path\": \"/app/output/diaphragm_shear.csv\", \"content\": \"L2,\"}",
-    "[triad] solve: write_file {\"path\": \"/app/output/diaphragm_shear.csv\", \"content\": \"L1,\"}",
-    "[triad] solve: write_file {\"path\": \"/app/output/diaphragm_shear.csv\", \"content\": \"level,q_kPa,trib_height_m,F_kN,v_kN_per_m,V_wall_kN\\nRoof,1.98,1.80,25.43,1.14,25.43\\nL2,1.67,3.60,53.42",
-    "[triad] solve: write_file {\"path\": \"/app/output/diaphragm_shear.csv\", \"content\": \"level,q_kPa,trib_height_m,F_kN,v_kN_per_m,V_wall_kN\\nRoof,1.98,1.80,25.43,1.14,25.43\\nL2,1.67,3.60,53.42",
-    "[triad] solve: calc {\"code\": \"q = 1.10; h = 1.8; L = 36; F_Roof = q * h * L; print(F_Roof); q = 0.95; h = 3.6; F_L2 = q * h * L; print(F_L2); q = 0.85; h = 3.6; F_L1 = q * h * L; p",
-    "[triad] solve: write_file {\"path\": \"/app/output/diaphragm_shear.csv\", \"content\": \"level,q_kPa,trib_height_m,F_kN,v_kN_per_m,V_wall_kN\\nRoof,1.98,1.80,25.43,1.14,25.43\\nL2,1.67,3.60,53.42",
-    "[triad] solve: write_file {\"path\": \"/app/output/diaphragm_shear.csv\", \"content\": \"level,q_kPa,trib_height_m,F_kN,v_kN_per_m,V_wall_kN\\nRoof,1.98,1.80,25.43,1.14,25.43\\nL2,1.67,3.60,53.42",
-    "[triad] harness error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 5660 tokens (4124 in the messages, 1536 in the completion). Please reduce the length of the messages or completion."
+    "[triad] tier=scout model=phi-3-mini-4k-instruct",
+    "digest (inventory only): 3 files",
+    "[triad] plan ready: 0 key numbers with units"
   ],
   "usage": [
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 1083,
-      "output_tokens": 460,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 1327,
+      "output_tokens": 622,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2069,
-      "output_tokens": 37,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2579,
+      "output_tokens": 25,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2131,
-      "output_tokens": 38,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2707,
+      "output_tokens": 50,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2193,
-      "output_tokens": 38,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2833,
+      "output_tokens": 10,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2254,
-      "output_tokens": 4,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2961,
+      "output_tokens": 8,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2350,
-      "output_tokens": 38,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3089,
+      "output_tokens": 8,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2509,
-      "output_tokens": 104,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2638,
-      "output_tokens": 45,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2721,
-      "output_tokens": 23,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2783,
-      "output_tokens": 23,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2845,
-      "output_tokens": 131,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3012,
-      "output_tokens": 4,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3109,
-      "output_tokens": 131,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3374,
-      "output_tokens": 104,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3600,
-      "output_tokens": 131,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3767,
-      "output_tokens": 4,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3864,
-      "output_tokens": 131,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 4031,
-      "output_tokens": 4,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3217,
+      "output_tokens": 11,
       "cache_read_tokens": 0
     }
   ],
-  "n_requests": 25,
+  "n_requests": 6,
   "score": 0.0,
   "grading": {
     "partial": 0.0,
-    "gates_ok": true,
+    "gates_ok": false,
     "objective": 0.0,
     "reward": 0.0,
-    "checks": [
-      {
-        "name": "Roof F_kN",
-        "pass": false
-      },
-      {
-        "name": "Roof v_kN_per_m",
-        "pass": false
-      },
-      {
-        "name": "Roof V_wall_kN",
-        "pass": false
-      },
-      {
-        "name": "L2 F_kN",
-        "pass": false
-      },
-      {
-        "name": "L2 v_kN_per_m",
-        "pass": false
-      },
-      {
-        "name": "L2 V_wall_kN",
-        "pass": false
-      },
-      {
-        "name": "L1 F_kN",
-        "pass": false
-      },
-      {
-        "name": "L1 v_kN_per_m",
-        "pass": false
-      },
-      {
-        "name": "L1 V_wall_kN",
-        "pass": false
-      }
-    ],
+    "checks": [],
     "gates": [
       {
         "name": "deliverable exists",
-        "pass": true
-      },
-      {
-        "name": "header exact",
-        "pass": true
-      },
-      {
-        "name": "3 rows in order",
-        "pass": true
+        "pass": false
       }
     ]
   },
   "tokens": {
-    "input": 50333,
-    "output": 1450,
-    "total": 51783
+    "input": 18713,
+    "output": 734,
+    "total": 19447
   }
 }

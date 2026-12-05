@@ -1,112 +1,66 @@
 {
   "task": "lv-cable-sizing",
-  "ended": "error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 5730 tokens (4194 in the messages, 1536 in the completion). Please reduce the length of the messages or completion.",
-  "seconds": 643.0,
-  "final_message": "",
+  "ended": "done",
+  "seconds": 588.8,
+  "final_message": "(stopped: turn limit)",
   "log": [
-    "[triad] tier=deep model=qwen2.5-3b-instruct",
-    "digest: 4 files, 4 chunks indexed",
+    "[triad] tier=scout model=phi-3-mini-4k-instruct",
+    "digest (inventory only): 4 files",
     "[triad] plan ready: 1 key numbers with units",
-    "[triad] solve: read_file {\"path\": \"/app/files/circuits.csv\"}",
-    "[triad] solve: bash {\"command\": \"q = 1.10; h = 1.8; L = 36; F = q * h * L; echo $F\"}",
-    "[triad] solve: calc {\"code\": \"q = 1.10; h = 1.8; L = 36; F = q * h * L\"}",
-    "[triad] solve: read_file {\"path\": \"/app/files/cable_table.csv\"}",
-    "[triad] solve: calc {\"code\": \"S = read_file(\\\"/app/files/circuits.csv\\\")\\nload_kVA = S[\\\"load_kVA\\\"]\\nlength_m = S[\\\"length_m\\\"]\\npf = S[\\\"pf\\\"]\\ncable_schedule = []\\nfor i in rang",
-    "[triad] solve: lookup {\"query\": \"cable_table.csv\"}",
-    "[triad] solve: lookup {\"query\": \"circuits.csv\"}",
-    "[triad] solve: lookup {\"query\": \"design_notes.md\"}",
-    "[triad] solve: bash {\"command\": \"python _harness/calc_1.py\"}",
-    "[triad] solve: calc {\"code\": \"S = read_file('/app/files/circuits.csv')\\nload_kVA = S['load_kVA']\\nlength_m = S['length_m']\\npf = S['pf']\\ncable_schedule = []\\nfor i in range(len(lo",
-    "[triad] solve: calc {\"code\": \"cable_table = read_file('/app/files/cable_table.csv')\\ncable_schedule = []\\nfor i in range(len(cable_table)):  # Load, length, pf from circuits.csv\\n ",
-    "[triad] harness error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 5730 tokens (4194 in the messages, 1536 in the completion). Please reduce the length of the messages or completion."
+    "[triad] solve: list_files {}"
   ],
   "usage": [
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 1292,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 1511,
       "output_tokens": 609,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2433,
-      "output_tokens": 13,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2782,
+      "output_tokens": 306,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2471,
-      "output_tokens": 39,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 2902,
+      "output_tokens": 9,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2533,
-      "output_tokens": 35,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3026,
+      "output_tokens": 9,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2592,
-      "output_tokens": 13,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3154,
+      "output_tokens": 4,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 2629,
-      "output_tokens": 366,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3088,
-      "output_tokens": 11,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3122,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3186,
       "output_tokens": 10,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3156,
-      "output_tokens": 10,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3191,
-      "output_tokens": 16,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3231,
-      "output_tokens": 355,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3680,
-      "output_tokens": 408,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3310,
+      "output_tokens": 9,
       "cache_read_tokens": 0
     }
   ],
-  "n_requests": 19,
+  "n_requests": 8,
   "score": 0.0,
   "grading": {
     "partial": 0.0,
@@ -122,8 +76,8 @@
     ]
   },
   "tokens": {
-    "input": 33418,
-    "output": 1885,
-    "total": 35303
+    "input": 19871,
+    "output": 956,
+    "total": 20827
   }
 }

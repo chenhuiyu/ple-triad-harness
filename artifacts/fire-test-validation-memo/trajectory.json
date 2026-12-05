@@ -1,64 +1,52 @@
 {
   "task": "fire-test-validation-memo",
-  "ended": "error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 5633 tokens (4097 in the messages, 1536 in the completion). Please reduce the length of the messages or completion.",
-  "seconds": 580.7,
-  "final_message": "",
+  "ended": "done",
+  "seconds": 722.5,
+  "final_message": "functions.list_files:",
   "log": [
-    "[triad] tier=deep model=qwen2.5-3b-instruct",
-    "digest: 4 files, 4 chunks indexed",
+    "[triad] tier=scout model=phi-3-mini-4k-instruct",
+    "digest (inventory only): 4 files",
     "[triad] plan ready: 0 key numbers with units",
-    "[triad] solve: read_file {\"path\": \"/app/files/test_data.csv\"}",
-    "[triad] solve: read_file {\"path\": \"/app/files/sim_data.csv\"}",
-    "[triad] solve: read_file {\"path\": \"/app/files/test_report.md\"}",
-    "[triad] solve: calc {\"code\": \"# Load data from CSVs and MD file\\nread_file('/app/files/test_data.csv')\\nread_file('/app/files/sim_data.csv')\\nread_file('/app/files/test_report.md')",
-    "[triad] solve: calc {\"code\": \"# Calculate deviations for each thermocouple at every time step\\nfor row in test_data:\\n    (row[&#39;TC1_C&#39;] - sim_data[&#39;TC1_C&#39;]) / row[&",
-    "[triad] harness error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 5633 tokens (4097 in the messages, 1536 in the completion). Please reduce the length of the messages or completion."
+    "[triad] harness error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 4352 tokens (4096 in the messages, 256 in the completion). Please reduce the length of the messages or completion."
   ],
   "usage": [
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 1733,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 1961,
       "output_tokens": 1024,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3460,
-      "output_tokens": 12,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3672,
+      "output_tokens": 9,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3497,
-      "output_tokens": 13,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3770,
+      "output_tokens": 20,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3535,
-      "output_tokens": 12,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3864,
+      "output_tokens": 10,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3571,
-      "output_tokens": 50,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "qwen2.5-3b-instruct",
-      "input_tokens": 3667,
-      "output_tokens": 311,
+      "model": "phi-3-mini-4k-instruct",
+      "input_tokens": 3960,
+      "output_tokens": 17,
       "cache_read_tokens": 0
     }
   ],
-  "n_requests": 14,
+  "n_requests": 7,
   "score": 0.0,
   "grading": {
     "partial": 0.0,
@@ -74,8 +62,8 @@
     ]
   },
   "tokens": {
-    "input": 19463,
-    "output": 1422,
-    "total": 20885
+    "input": 17227,
+    "output": 1080,
+    "total": 18307
   }
 }

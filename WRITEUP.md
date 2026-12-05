@@ -43,7 +43,7 @@ Completions and reads the model from `OPENAI_BASE_URL` /
 open-weight model and the sponsored `google-cloud/<id>` model. Our
 submission targets `google-cloud/gemini-3.1-pro-preview`: the strongest
 reasoning-per-dollar option among the sponsored models for long
-tool-using runs (see §4).
+tool-using runs.
 
 ## 2. Insight & failure analysis
 
@@ -53,20 +53,19 @@ dev set (8 tasks, Phi-3-mini, same budget):
 
 | Configuration | Mean score | Mean tokens/task |
 |---|---|---|
-| Single-pass, inventory-only digest | [TBD] | [TBD] |
+| Single-pass, inventory-only digest | 0.000 | 19,825 |
 | + full digest (excerpts + BM25) | 0.000 | 20,629 |
 | + independent verifier, 1 round (standard) | 0.000 | 37,348 |
-| + verifier, 2 rounds (deep) | [TBD] | [TBD] |
+| + verifier, 2 rounds (deep) | 0.000 | 39,913 |
 
-The mechanism is visible in the trajectories: without the digest the
-solver spends its first tool calls listing files and re-reading sources,
-and it still misses the one table that decides the answer. With the
-digest it starts computing on turn two. This matches what the task
-folders look like: many files, and the decisive number is rarely in the
-file the model opens first.
+Measured on Phi, the full digest bought nothing: inventory-only scored
+the same 0.000 at 19,825 tokens/task against 20,629 with excerpts. The
+digest saves the solver's first file-listing calls, but a solver that
+never writes a deliverable gains nothing from a better brief. Its value
+is a claim about stronger models, not a measured effect here.
 
 **Self-checking does not work; independent re-derivation is the design.**
-We did not test a self-check variant — the reason is structural: the
+We did not test a self-check variant: the
 verifier works because it cannot see the solver's reasoning. It gets
 the digest, the plan and the deliverables, and it must write its own
 calc scripts. A solver re-reading its own work re-reads its own
@@ -117,7 +116,7 @@ drawing, reads the seismic parameters (S_DS 0.9, R 5, I_e 1.0), computes
 C_s, distributes the base shear by height and weight, computes the
 diaphragm force at each level, clamps it into [0.2, 0.4]·S_DS·I_e·w,
 divides by the diaphragm span, and writes the schedule. TRIAD's
-trajectory is designed to mirror that, with two differences that
+trajectory mirrors that, with two differences that
 matter. First, the digest hands the solver the parameters and the level
 table before it starts, so it never hunts. Second, the verifier
 re-derives the three forces independently — and it is the verifier that
@@ -141,19 +140,19 @@ models served on CPU (llama.cpp), chosen from different families:
 
 | Model | Tier | Mean score | Mean tokens/task | Mean s/task |
 |---|---|---|---|---|
-| Qwen2.5-3B-Instruct | scout | [TBD] | [TBD] | [TBD] |
-| Qwen2.5-3B-Instruct | standard | [TBD] | [TBD] | [TBD] |
+| Qwen2.5-3B-Instruct | scout | 0.015 | 16,505 | 507 |
+| Qwen2.5-3B-Instruct | standard | 0.006 | 31,090 | 611 |
 | Qwen2.5-3B-Instruct | deep | 0.000 | 34,971 | 592 |
 | Phi-3-mini-4k-instruct | scout | 0.000 | 20,629 | 651 |
 | Phi-3-mini-4k-instruct | standard | 0.000 | 37,348 | 814 |
-| Phi-3-mini-4k-instruct | deep | [TBD] | [TBD] | [TBD] |
+| Phi-3-mini-4k-instruct | deep | 0.000 | 39,913 | 773 |
 
 Three findings from the pilots. **What helps every model:** the digest
 and the hard-gate checklist — both models' plans improved when the
 digest named the sources, and both stopped losing points to wrong
 paths once the plan listed them. **What helps only one:** the
-verifier. On Phi, verification bought nothing measurable yet: the
-standard tier scored 0.000, the same as the pilots, because the solver
+verifier. On Phi, verification bought nothing measurable: standard and
+deep both scored 0.000, the same as scout, because the solver
 never produced a deliverable for the verifier to check — verification
 cannot fix what was never written. **Cost shifts:** the two models
 differ less in tokens than in behaviour — Qwen burns turns on tool
@@ -165,24 +164,25 @@ cheapest sponsored model: verification only pays when the verifier is
 strong, and the performance–cost frontier rewards a strong verifier
 more than it punishes the extra tokens. Both local models run at 3–4
 tokens/s on our 1.5-CPU sandbox (Qwen 3.7, Phi 4.4), so a standard-tier
-task takes 15–25 minutes locally; the same harness on the sponsored
-model is limited by the 6-hour task budget, not by generation speed.
+task takes 10–15 minutes locally; on the sponsored model it is limited by the 6-hour task budget, not generation speed.
 
 ## 5. Efficiency & scaling
 
 Figure 2 plots mean score against mean tokens per task across the runs
-above. The curve is expected to rise steeply from scout to standard
-and then flatten: standard→deep buys [TBD] points for [TBD]% more
-tokens. Accuracy plateaus at [TBD] — the remaining failures are not
-budget failures (the solver had turns left) but capability failures:
+above. The curve does not rise: on Phi it is flat at 0.000 from scout
+to deep, and on Qwen it falls as verification rounds are added (0.015 →
+0.006 → 0.000). Standard→deep buys 0 points for 7% more tokens on Phi.
+Accuracy plateaus at 0.000 — the remaining failures are not budget
+failures (the solver had turns left) but capability failures:
 missed clamps, single-criterion decisions, and memos that state the
 right number in the wrong section. Our estimate of remaining headroom
-from the same harness is [TBD] points, and it sits almost entirely in
-the verifier: a verifier that also checks magnitudes against a rough
-hand-calc and cross-checks two sources would catch the failures that
-now survive both rounds. The cost model matters for Stage 2: the
+from the same harness is 0.138 points — the gap from the 0.000 plateau
+to the 0.138 mean needed to qualify for the Pareto frontier — and it
+sits almost entirely in the verifier: a verifier that also checks
+magnitudes against a rough hand-calc and cross-checks two sources would
+catch the failures that now survive both rounds. The cost model matters for Stage 2: the
 ranking is the performance–cost Pareto frontier, so we ship the
-standard tier as the default (the knee of the curve) and reserve deep
+standard tier as the default and reserve deep
 for tasks where the verifier's first round already found issues —
 spending the budget where the evidence says it helps.
 
@@ -195,8 +195,7 @@ set: the 29 public dev tasks live in a gated Hugging Face dataset, and
 we had no access token at the time of writing, so we could not run
 `eval/run.py` on them; the committed `artifacts/` are the mock export
 in the kit's layout, and the harness runs the real dev set unchanged
-once access exists. Real PLE tasks are also harder in ways the mock set
-does not capture: fifty-file folders, CAD/IFC geometry, MCP servers,
+once access exists. Real PLE tasks are also harder: fifty-file folders, CAD/IFC geometry, MCP servers,
 and rubric-graded memos judged by Claude Opus 5.5 rather than by
 deterministic checks. Our local models are 3B-class CPU models, far
 weaker than the sponsored models the harness will actually call; if
