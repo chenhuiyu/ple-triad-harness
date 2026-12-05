@@ -1,116 +1,80 @@
 {
   "task": "heat-rejection-lcc",
-  "ended": "done",
-  "seconds": 749.0,
-  "final_message": "functions.list_files:functions.list_files:functions.lookup:functions.list_files:functions.calc:",
+  "ended": "error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 5632 tokens (4096 in the messages, 1536 in the completion). Please reduce the length of the messages or completion.",
+  "seconds": 649.0,
+  "final_message": "",
   "log": [
-    "[triad] tier=standard model=phi-3-mini-4k-instruct",
+    "[triad] tier=deep model=qwen2.5-3b-instruct",
     "digest: 3 files, 3 chunks indexed",
     "[triad] plan ready: 2 key numbers with units",
-    "[triad] solve: list_files {}",
-    "[triad] harness error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 4372 tokens (4116 in the messages, 256 in the completion). Please reduce the length of the messages or completion."
+    "[triad] solve: calc {\"code\": \"capex_usd = options[\\\"capex_usd\\\"]\\nfan_kw = options[\\\"fan_kw\\\"]\\npump_kw = options[\\\"pump_kw\\\"]\\nannual_hours = options[\\\"annual_hours\\\"]\\nmaintenanc",
+    "[triad] solve: lookup {\"query\": \"drawing.pdf\"}",
+    "[triad] solve: read_file {\"path\": \"/app/drawing.pdf\"}",
+    "[triad] solve: read_file {\"path\": \"/app/options.csv\"}",
+    "[triad] solve: read_file {\"path\": \"/app/tariffs.md\"}",
+    "[triad] solve: calc {\"code\": \"capex_usd = options[\\\"capex_usd\\\"]\\nfan_kw = options[\\\"fan_kw\\\"]\\npump_kw = options[\\\"pump_kw\\\"]\\nannual_hours = options[\\\"annual_hours\\\"]\\nmaintenanc",
+    "[triad] context full: cut 1 old tool results",
+    "[triad] harness error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 5632 tokens (4096 in the messages, 1536 in the completion). Please reduce the length of the messages or completion."
   ],
   "usage": [
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 1299,
-      "output_tokens": 704,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 1069,
+      "output_tokens": 1020,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2612,
-      "output_tokens": 145,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 2862,
+      "output_tokens": 246,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2726,
-      "output_tokens": 10,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2842,
-      "output_tokens": 10,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2958,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3203,
       "output_tokens": 9,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3074,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3237,
+      "output_tokens": 11,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3273,
       "output_tokens": 10,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3209,
-      "output_tokens": 74,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3325,
-      "output_tokens": 28,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3441,
-      "output_tokens": 86,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3555,
-      "output_tokens": 16,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3688,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3308,
       "output_tokens": 12,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3819,
-      "output_tokens": 14,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3343,
+      "output_tokens": 7,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3952,
-      "output_tokens": 10,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 4087,
-      "output_tokens": 4,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3417,
+      "output_tokens": 246,
       "cache_read_tokens": 0
     }
   ],
-  "n_requests": 7,
+  "n_requests": 13,
   "score": 0.0,
   "grading": {
     "partial": 0.0,
@@ -126,8 +90,8 @@
     ]
   },
   "tokens": {
-    "input": 44587,
-    "output": 1132,
-    "total": 45719
+    "input": 23712,
+    "output": 1561,
+    "total": 25273
   }
 }

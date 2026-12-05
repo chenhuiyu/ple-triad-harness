@@ -4,7 +4,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import close, score_checks  # noqa: E402
+from common import close, read_json_safe, score_checks, to_float  # noqa: E402
 
 
 def grade(task_dir, workdir):
@@ -15,7 +15,10 @@ def grade(task_dir, workdir):
              ("memo exists", os.path.isfile(mpath))]
     if not os.path.isfile(jpath):
         return score_checks([], gates)
-    got = json.load(open(jpath))
+    got = read_json_safe(jpath)
+    gates.append(("valid JSON", got is not None))
+    if got is None:
+        return score_checks([], gates)
     pads = got.get("pads", [])
     gates.append(("6 pads", len(pads) == 6))
     if os.path.isfile(mpath):
@@ -29,7 +32,7 @@ def grade(task_dir, workdir):
         checks.append((f"{want['pad']} decision",
                        str(g.get("decision", "")).strip().lower() == want["decision"]))
         checks.append((f"{want['pad']} q_allow_kPa",
-                       close(float(g.get("q_allow_kPa", -1)), want["q_allow_kPa"], 0.05)))
+                       close(to_float(g.get("q_allow_kPa"), -1), want["q_allow_kPa"], 0.05)))
         checks.append((f"{want['pad']} settlement_mm",
-                       close(float(g.get("settlement_mm", -1)), want["settlement_mm"], 0.10)))
+                       close(to_float(g.get("settlement_mm"), -1), want["settlement_mm"], 0.10)))
     return score_checks(checks, gates)

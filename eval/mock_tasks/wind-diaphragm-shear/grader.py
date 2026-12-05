@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import close, read_csv, score_checks  # noqa: E402
+from common import close, read_csv, score_checks, to_float  # noqa: E402
 
 
 def grade(task_dir, workdir):
@@ -20,7 +20,7 @@ def grade(task_dir, workdir):
     gates.append(("3 rows in order", [r["level"] for r in rows] == ["Roof", "L2", "L1"]))
     checks = []
     for want, got in zip(ref["rows"], rows):
-        checks.append((f"{want['level']} F_kN", close(float(got["F_kN"]), want["F_kN"], 0.02)))
-        checks.append((f"{want['level']} v_kN_per_m", close(float(got["v_kN_per_m"]), want["v_kN_per_m"], 0.02)))
-        checks.append((f"{want['level']} V_wall_kN", close(float(got["V_wall_kN"]), want["V_wall_kN"], 0.02)))
+        checks.append((f"{want['level']} F_kN", close(to_float(got.get("F_kN")), want["F_kN"], 0.02)))
+        checks.append((f"{want['level']} v_kN_per_m", close(to_float(got.get("v_kN_per_m")), want["v_kN_per_m"], 0.02)))
+        checks.append((f"{want['level']} V_wall_kN", close(to_float(got.get("V_wall_kN")), want["V_wall_kN"], 0.02)))
     return score_checks(checks, gates)

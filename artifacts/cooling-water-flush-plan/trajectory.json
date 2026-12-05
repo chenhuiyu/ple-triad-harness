@@ -1,152 +1,88 @@
 {
   "task": "cooling-water-flush-plan",
-  "ended": "done",
-  "seconds": 1245.1,
-  "final_message": "functions.write_file:functions.read_file:functions.list_files:functions.list_files:\n\nIndependent verification: UNKNOWN (1 issues in the last round; 1 round(s) total).",
+  "ended": "error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 5743 tokens (4207 in the messages, 1536 in the completion). Please reduce the length of the messages or completion.",
+  "seconds": 630.0,
+  "final_message": "",
   "log": [
-    "[triad] tier=standard model=phi-3-mini-4k-instruct",
+    "[triad] tier=deep model=qwen2.5-3b-instruct",
     "digest: 3 files, 3 chunks indexed",
-    "[triad] plan ready: 0 key numbers with units",
-    "[triad] solve: calc {\"code\": \"script;code:file:data:cmd:ssing,12:file: \"}",
-    "[triad] solve: list_files {}",
-    "[triad] verify: UNKNOWN (1 issues)"
+    "[triad] plan ready: 1 key numbers with units",
+    "[triad] solve: calc {\"code\": \"import pandas as pd\\npipes_df = pd.read_csv(\\\"app/files/pipes.csv\\\")\\npipe_volumes = []\\nfor segment in pipes_df[\\\"segment\\\"]:\\n    diameter_mm = int(",
+    "[triad] solve: calc {\"code\": \"import pandas as pd\\npipes_df = pd.read_csv(\\\"app/files/pipes.csv\\\")\\npipe_volumes = []\\nfor segment in pipes_df[\\\"segment\\\"]:\\n    diameter_mm = int(",
+    "[triad] solve: calc {\"code\": \"import pandas as pd\\ncalc.system_volume = 0\\npipes_df = pd.read_csv(\\\"app/files/pipes.csv\\\")\\nfor segment in pipes_df[\\\"segment\\\"]:\\n    diameter_mm =",
+    "[triad] solve: read_file {\"path\": \"/app/files/pipes.csv\"}",
+    "[triad] solve: calc {\"code\": \"import pandas as pd\\ncalc.system_volume = 0\\npipes_df = pd.read_csv('/app/files/pipes.csv')\\nfor segment in pipes_df['segment']:\\n    diameter_mm = in",
+    "[triad] solve: lookup {\"query\": \"system_notes.md\"}",
+    "[triad] solve: read_file {\"path\": \"/app/files/system_notes.md\"}",
+    "[triad] solve: calc {\"code\": \"import pandas as pd\\ncalc.system_volume = 0\\npipes_df = pd.read_csv('/app/files/pipes.csv')\\nfor segment in pipes_df['segment']:\\n    diameter_mm = in",
+    "[triad] harness error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 5743 tokens (4207 in the messages, 1536 in the completion). Please reduce the length of the messages or completion."
   ],
   "usage": [
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 1367,
-      "output_tokens": 581,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 1172,
+      "output_tokens": 1024,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2540,
-      "output_tokens": 28,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 2755,
+      "output_tokens": 179,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2614,
-      "output_tokens": 143,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 2992,
+      "output_tokens": 180,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2726,
-      "output_tokens": 493,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3327,
+      "output_tokens": 173,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2834,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3558,
+      "output_tokens": 12,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3594,
+      "output_tokens": 172,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3818,
       "output_tokens": 10,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2946,
-      "output_tokens": 8,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3853,
+      "output_tokens": 12,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3058,
-      "output_tokens": 11,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3187,
-      "output_tokens": 10,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3299,
-      "output_tokens": 9,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3411,
-      "output_tokens": 13,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3540,
-      "output_tokens": 15,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3669,
-      "output_tokens": 9,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3781,
-      "output_tokens": 8,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3893,
-      "output_tokens": 10,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 4026,
-      "output_tokens": 2,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2691,
-      "output_tokens": 7,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2728,
-      "output_tokens": 10,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2767,
-      "output_tokens": 409,
-      "cache_read_tokens": 0
-    },
-    {
-      "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 2802,
-      "output_tokens": 10,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3889,
+      "output_tokens": 172,
       "cache_read_tokens": 0
     }
   ],
-  "n_requests": 10,
+  "n_requests": 18,
   "score": 0.0,
   "grading": {
     "partial": 0.0,
@@ -162,8 +98,8 @@
     ]
   },
   "tokens": {
-    "input": 57879,
-    "output": 1786,
-    "total": 59665
+    "input": 28958,
+    "output": 1934,
+    "total": 30892
   }
 }

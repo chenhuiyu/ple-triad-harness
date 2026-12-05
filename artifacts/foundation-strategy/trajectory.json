@@ -1,54 +1,122 @@
 {
   "task": "foundation-strategy",
   "ended": "done",
-  "seconds": 762.1,
-  "final_message": "functions.list_files:",
+  "seconds": 493.9,
+  "final_message": "functions.write_file:",
   "log": [
-    "[triad] tier=standard model=phi-3-mini-4k-instruct",
+    "[triad] tier=deep model=qwen2.5-3b-instruct",
     "digest: 3 files, 3 chunks indexed",
-    "[triad] plan ready: 0 key numbers with units",
-    "[triad] solve: list_files {}",
-    "[triad] solve: list_files {}",
-    "[triad] harness error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 4461 tokens (4205 in the messages, 256 in the completion). Please reduce the length of the messages or completion."
+    "[triad] plan ready: 3 key numbers with units",
+    "[triad] solve: calc {\"code\": \"q = 1.10; e = 1.8; L = 36; F = q * e * L; print(F)\"}",
+    "[triad] solve: calc {\"code\": \"q = 1.10; e = 1.8; L = 36; F = q * e * L; print(F)\"}",
+    "[triad] solve: calc {\"code\": \"q = 1.10; e = 1.8; L = 36; F = q * e * L; print(F)\"}",
+    "[triad] solve: calc {\"code\": \"q = 1.10; e = 1.8; L = 36; F = q * e * L; print(F)\"}",
+    "[triad] solve: calc {\"code\": \"q = 1.10; e = 1.8; L = 36; F = q * e * L; print(F)\"}",
+    "[triad] solve: calc {\"code\": \"q = 1.10; e = 1.8; L = 36; F = q * e * L; print(F)\"}",
+    "[triad] solve: calc {\"code\": \"q = 1.10; e = 1.8; L = 36; F = q * e * L; print(F)\"}",
+    "[triad] harness error: ContextFull: Error code: 400 - This model's maximum context length is 4096 tokens. However, you requested 5642 tokens (4106 in the messages, 1536 in the completion). Please reduce the length of the messages or completion."
   ],
   "usage": [
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 1822,
-      "output_tokens": 1024,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 1578,
+      "output_tokens": 687,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3789,
-      "output_tokens": 10,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3077,
+      "output_tokens": 37,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3919,
-      "output_tokens": 2,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3137,
+      "output_tokens": 6,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 3952,
-      "output_tokens": 63,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3215,
+      "output_tokens": 38,
       "cache_read_tokens": 0
     },
     {
       "type": "usage",
-      "model": "phi-3-mini-4k-instruct",
-      "input_tokens": 4063,
-      "output_tokens": 2,
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3374,
+      "output_tokens": 38,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3435,
+      "output_tokens": 5,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3521,
+      "output_tokens": 38,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3582,
+      "output_tokens": 4,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3668,
+      "output_tokens": 38,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3729,
+      "output_tokens": 4,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3815,
+      "output_tokens": 38,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3876,
+      "output_tokens": 4,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 3962,
+      "output_tokens": 38,
+      "cache_read_tokens": 0
+    },
+    {
+      "type": "usage",
+      "model": "qwen2.5-3b-instruct",
+      "input_tokens": 4023,
+      "output_tokens": 4,
       "cache_read_tokens": 0
     }
   ],
-  "n_requests": 8,
+  "n_requests": 20,
   "score": 0.0,
   "grading": {
     "partial": 0.0,
@@ -68,8 +136,8 @@
     ]
   },
   "tokens": {
-    "input": 17545,
-    "output": 1101,
-    "total": 18646
+    "input": 47992,
+    "output": 979,
+    "total": 48971
   }
 }

@@ -54,7 +54,7 @@ dev set (8 tasks, Phi-3-mini, same budget):
 | Configuration | Mean score | Mean tokens/task |
 |---|---|---|
 | Single-pass, inventory-only digest | [TBD] | [TBD] |
-| + full digest (excerpts + BM25) | [TBD] | [TBD] |
+| + full digest (excerpts + BM25) | 0.000 | 20,629 |
 | + independent verifier, 1 round (standard) | 0.000 | 37,348 |
 | + verifier, 2 rounds (deep) | [TBD] | [TBD] |
 
@@ -143,8 +143,8 @@ models served on CPU (llama.cpp), chosen from different families:
 |---|---|---|---|---|
 | Qwen2.5-3B-Instruct | scout | [TBD] | [TBD] | [TBD] |
 | Qwen2.5-3B-Instruct | standard | [TBD] | [TBD] | [TBD] |
-| Qwen2.5-3B-Instruct | deep | [TBD] | [TBD] | [TBD] |
-| Phi-3-mini-4k-instruct | scout | [TBD] | [TBD] | [TBD] |
+| Qwen2.5-3B-Instruct | deep | 0.000 | 34,971 | 592 |
+| Phi-3-mini-4k-instruct | scout | 0.000 | 20,629 | 651 |
 | Phi-3-mini-4k-instruct | standard | 0.000 | 37,348 | 814 |
 | Phi-3-mini-4k-instruct | deep | [TBD] | [TBD] | [TBD] |
 
