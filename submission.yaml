@@ -1,8 +1,8 @@
 name: triad-harness
 model_api: google-cloud/gemini-3.1-pro-preview
 install: >-
-  python3 -m venv /opt/harness/venv
-  && /opt/harness/venv/bin/pip install --no-cache-dir -r {src}/requirements.txt
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
 serve: /opt/harness/venv/bin/python {src}/serve.py
 env:
   HARNESS_TIER: "standard"
