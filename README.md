@@ -8,13 +8,15 @@ TRIAD is an open-source agent harness that solves real engineering tasks —
 load calculations, cable sizing, life-cycle costing, foundation strategy,
 validation memos — inside the PLE serve protocol.
 
-## The idea in one paragraph
+[Local run](#quick-start-local) · [Mock evaluation](#results-mock-dev-set-8-tasks) · [Design notes](#design-notes-worth-knowing)
 
-A single prompt cannot do engineering. A licensed engineer does not work
-that way either: they read the project folder, make a plan with explicit
-acceptance criteria, compute with a calculator (never in their head), write
-the deliverable, and then *someone else* checks it. TRIAD copies that
-workflow with four phases: a deterministic **digest** turns the project
+The local evaluation has eight mock tasks. It exercises the harness and gives a trace to inspect. It does not measure performance on the hidden competition set.
+
+![TRIAD   /   Following a number from source to report](docs/workflow-overview.svg)
+
+## Follow one calculation
+
+A deterministic **digest** turns the project
 folder into a structured summary + BM25 index; a **planner** writes
 deliverables, hard gates and key numbers with units; a **solver** does the
 work with tools, computing only via executed Python; and an independent
