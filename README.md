@@ -1,5 +1,7 @@
 # TRIAD — a multi-agent harness for Physical-Engineering's Last Exam
 
+[![License](https://img.shields.io/github/license/chenhuiyu/ple-triad-harness)](LICENSE) [![Last commit](https://img.shields.io/github/last-commit/chenhuiyu/ple-triad-harness)](https://github.com/chenhuiyu/ple-triad-harness/commits) [![Stars](https://img.shields.io/github/stars/chenhuiyu/ple-triad-harness?style=flat)](https://github.com/chenhuiyu/ple-triad-harness/stargazers)
+
 **Competition entry:** Google – Agent Harness on Physical-Engineering's Last
 Exam ([Kaggle](https://www.kaggle.com/competitions/physical-engineerings-last-exam)).
 TRIAD is an open-source agent harness that solves real engineering tasks —
