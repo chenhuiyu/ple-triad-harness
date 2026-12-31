@@ -4,9 +4,9 @@
 
 **Competition entry:** Google – Agent Harness on Physical-Engineering's Last
 Exam ([Kaggle](https://www.kaggle.com/competitions/physical-engineerings-last-exam)).
-TRIAD is an open-source agent harness that solves real engineering tasks —
-load calculations, cable sizing, life-cycle costing, foundation strategy,
-validation memos — inside the PLE serve protocol.
+TRIAD turns a project folder into a plan, executes calculations in Python and prepares engineering deliverables for the PLE serve protocol.
+
+**A review exercise.** Suppose a mock brief specifies 4 kW for 3 hours. The expected energy is 12 kWh. Follow the units from the input through the plan and executed arithmetic to the final memo. A result of “12 kW” gets the digits right and the quantity wrong. This illustrative check is separate from the scored mock tasks.
 
 [Local run](#quick-start-local) · [Mock evaluation](#results-mock-dev-set-8-tasks) · [Design notes](#design-notes-worth-knowing)
 
