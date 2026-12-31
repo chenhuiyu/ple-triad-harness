@@ -115,3 +115,7 @@ MIT. See [LICENSE](LICENSE).
   hard gates pass]·objective`, so a correct answer at the wrong path is
   worth almost nothing. The plan names the gates; the verifier checks
   them before anything else.
+
+---
+
+[Project map · 项目地图](https://github.com/chenhuiyu/chenhuiyu.github.io#项目地图--project-map) · [Research briefs](https://github.com/chenhuiyu/crewline) · [Build an agent](https://github.com/chenhuiyu/agent-engineering-from-scratch)
